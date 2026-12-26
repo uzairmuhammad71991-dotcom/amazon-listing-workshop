@@ -164,6 +164,18 @@ html,body{background:#110e17}#intro .nm small{font-size:1.75rem}.s{padding:7rem 
 }
 
 .st1{min-width:0}@media screen and (min-width:901px) and (min-aspect-ratio:1/1){.st1{display:contents}}@media print{.st1{display:contents}}
+
+#bg,#mn{display:none}
+@media screen and (max-width:900px),screen and (max-aspect-ratio:1/1){
+#bg{display:block;position:fixed;z-index:42;top:10px;right:14px;width:48px;height:48px;padding:0;border:2px solid #574d69;border-radius:50%;background:#110e17;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#bg i{position:absolute;left:13px;width:18px;height:2.5px;border-radius:2px;background:#f7f4fb;transition:translate .35s cubic-bezier(.3,1.5,.5,1),rotate .35s cubic-bezier(.3,1.5,.5,1),opacity .2s}#bg i:nth-child(1){top:14.5px}#bg i:nth-child(2){top:20.7px}#bg i:nth-child(3){top:27px}
+.mo #bg i:nth-child(1){translate:0 6.2px;rotate:45deg}.mo #bg i:nth-child(2){opacity:0}.mo #bg i:nth-child(3){translate:0 -6.3px;rotate:-45deg}
+#mn{display:flex;flex-direction:column;position:fixed;inset:0;z-index:41;background:#7c3aed;padding:76px 24px 28px;overflow-y:auto;overscroll-behavior:contain;visibility:hidden;clip-path:circle(0 at calc(100% - 38px) 34px);transition:clip-path .55s cubic-bezier(.6,0,.2,1),visibility 0s .55s}.mo #mn{visibility:visible;clip-path:circle(150vmax at calc(100% - 38px) 34px);transition:clip-path .65s cubic-bezier(.5,0,.2,1),visibility 0s}
+#mn a{display:block;margin:auto 0;color:#fff;text-decoration:none;font:800 clamp(24px,min(8vw,5svh),44px)/1.2 Mont,Montserrat,Arial,sans-serif;letter-spacing:-.025em;padding:7px 0;opacity:0;translate:0 -24px;transition:none}.mo #mn a{opacity:1;translate:0 0;transition:opacity .25s,translate .6s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(var(--k)*45ms + .15s)}
+#mn a[aria-current]::after{content:"";display:inline-block;width:.38em;height:.38em;border-radius:50%;background:#110e17;margin-left:.35em;vertical-align:.12em}#bg:focus-visible,#mn a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+html.mo{overflow:hidden!important}body>nav{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){#mn,#mn a{transition:none!important;translate:none!important}}
 </style></head><body>
 <canvas id="tr" aria-hidden="true"></canvas><div id="rt"><button aria-expanded="false">Intro</button><div></div></div><header class="top"><img src="img/logo.png" alt="Saylani IT Training"><nav aria-label="Sections"><a href="#intro">Intro</a><a href="#listing">Listing</a><a href="#platforms">Platforms</a><a href="#process">Process</a><a href="#main">Rules</a><a href="#files">My files</a><a href="#ai">AI</a><a href="#turn">Your turn</a></nav></header>
 <main>
@@ -312,7 +324,7 @@ const light=i=>{R.classList.toggle('lt',G[i]===2);R.classList.toggle('pu',G[i]==
 const leave=i=>{const s=S[i];s.style.cssText='';s.classList.remove('in','out','set')};
 let pre=-1;const ready=i=>{if(pre>=0&&pre!==A&&pre!==B)S[pre].style.cssText='';pre=i;if(i>=0){S[i].style.visibility='visible';S[i].style.zIndex=-1;q('img',S[i]).forEach(m=>m.decode?.().catch(()=>{}))}};const enter=i=>{const s=S[i];if(!s.classList.contains('in')){s.classList.add('in');q('[data-c]',s).forEach(count)}};
 const start=i=>{A=B;B=i;if(pre!==i)ready(-1);K=0;mark(i);S[A].classList.remove('set');S[A].classList.add('out')};
-window.GO=(i,inst)=>{tgt=cl(i,0,N-1);if(small()){scrollTo({top:S[tgt].offsetTop,behavior:inst?'auto':'smooth'});return}if(inst||calm){if(tgt===B&&K===1)return;ready(-1);leave(A);leave(B);A=B=tgt;K=1;since=0;mark(tgt);light(tgt);S[tgt].style.visibility='visible';void S[tgt].offsetWidth;enter(tgt)}else if(K<1)spd=2.4;else if(tgt!==B)start(tgt)};
+window.GO=(i,inst)=>{tgt=cl(i,0,N-1);if(small()){scrollTo({top:S[tgt].offsetTop,behavior:inst?'instant':'smooth'});return}if(inst||calm){if(tgt===B&&K===1)return;ready(-1);leave(A);leave(B);A=B=tgt;K=1;since=0;mark(tgt);light(tgt);S[tgt].style.visibility='visible';void S[tgt].offsetWidth;enter(tgt)}else if(K<1)spd=2.4;else if(tgt!==B)start(tgt)};
 window.AT=()=>K<1||tgt!==B||!S[B].classList.contains('set')?-1:B;
 let last=0;const frame=t=>{requestAnimationFrame(frame);const dt=Math.min(.04,(t-last)/1000||.016);last=t;if(small()||!open)return;clock+=calm?0:dt;
 if(K<1){K=Math.min(1,K+dt/1.45*spd);const k=cl((K-.32)/.6),s=S[B],O=OO[B%OO.length];if(K>=.32){s.style.visibility='visible';s.style.zIndex=3;s.style.clipPath='circle('+(mix(7,cover(O),eio(k))*rem).toFixed(1)+'px at '+(O[0]*rem+W/2).toFixed(1)+'px '+(O[1]*rem+H/2).toFixed(1)+'px)'}if(k>.42)enter(B);if(k>.75)light(B);if(K===1){leave(A);A=B;since=0;s.style.clipPath='';s.style.zIndex='';if(tgt!==B)start(tgt);else spd=1}}
@@ -338,4 +350,10 @@ const jump=ix(location.hash.slice(1));R.style.overflow='hidden';
 im.forEach(i=>{if(i.complete)up();else{i.addEventListener('load',up,{once:true});i.addEventListener('error',up,{once:true})}});
 document.fonts.ready.then(()=>{measure();if(jump>0){tgt=jump;const w=()=>ld.classList.contains('ok')?begin():setTimeout(w,60);w()}});requestAnimationFrame(frame);
 if(small()){const go=()=>small()&&setTimeout(begin,500);Promise.race([Promise.all([document.fonts.ready,...q('#intro .ob img').map(i=>i.complete?0:new Promise(o=>{i.addEventListener('load',o);i.addEventListener('error',o)}))]),new Promise(o=>setTimeout(o,5000))]).then(go)}}
+
+// phone menu
+{const d=document,R=d.documentElement,S=[...d.querySelectorAll('main>section')],bg=d.createElement('button'),mn=d.createElement('div'),main=d.querySelector('main');bg.id='bg';bg.type='button';bg.innerHTML='<i></i><i></i><i></i>';mn.id='mn';mn.setAttribute('role','navigation');mn.setAttribute('aria-label','Menu');bg.setAttribute('aria-controls','mn');
+const A=[...d.querySelectorAll('nav a')].map((l,k)=>{const a=d.createElement('a');a.href=l.hash;a.textContent=l.textContent;a.style.setProperty('--k',k);mn.append(a);return{a,i:S.findIndex(s=>s.id===l.hash.slice(1))}});
+const set=o=>{R.classList.toggle('mo',o);main.inert=o;bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Close menu':'Open menu');if(o){let c=0;S.forEach((s,i)=>{if(s.getBoundingClientRect().top<=innerHeight/2)c=i});let k=0;A.forEach((x,n)=>{if(x.i<=c)k=n});A.forEach((x,n)=>n===k?x.a.setAttribute('aria-current','true'):x.a.removeAttribute('aria-current'))}};
+bg.onclick=()=>set(!R.classList.contains('mo'));A.forEach(({a,i})=>a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();set(false);GO(i,true)}));addEventListener('keydown',e=>{if(e.key==='Escape'&&R.classList.contains('mo')){set(false);bg.focus()}});addEventListener('resize',()=>{if(getComputedStyle(bg).display==='none'&&R.classList.contains('mo'))set(false)});set(false);d.body.append(bg,mn)}
 </script></body></html>
