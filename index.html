@@ -176,7 +176,7 @@ html,body{background:#110e17}#intro .nm small{font-size:1.75rem}.s{padding:7rem 
 html.mo{overflow:hidden!important}body>nav{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){#mn,#mn a{transition:none!important;translate:none!important}}
-</style></head><body>
+@media screen and (max-width:900px),screen and (max-aspect-ratio:1/1){.scroll,.scroll.tight{overflow:visible!important}}</style></head><body>
 <canvas id="tr" aria-hidden="true"></canvas><div id="rt"><button aria-expanded="false">Intro</button><div></div></div><header class="top"><img src="img/logo.png" alt="Saylani IT Training"><nav aria-label="Sections"><a href="#intro">Intro</a><a href="#listing">Listing</a><a href="#platforms">Platforms</a><a href="#process">Process</a><a href="#main">Rules</a><a href="#files">My files</a><a href="#ai">AI</a><a href="#turn">Your turn</a></nav></header>
 <main>
 <section class="s  x" id="intro">
@@ -354,6 +354,8 @@ if(small()){const go=()=>small()&&setTimeout(begin,500);Promise.race([Promise.al
 // phone menu
 {const d=document,R=d.documentElement,S=[...d.querySelectorAll('main>section')],bg=d.createElement('button'),mn=d.createElement('div'),main=d.querySelector('main');bg.id='bg';bg.type='button';bg.innerHTML='<i></i><i></i><i></i>';mn.id='mn';mn.setAttribute('role','navigation');mn.setAttribute('aria-label','Menu');bg.setAttribute('aria-controls','mn');
 const A=[...d.querySelectorAll('nav a')].map((l,k)=>{const a=d.createElement('a');a.href=l.hash;a.textContent=l.textContent;a.style.setProperty('--k',k);mn.append(a);return{a,i:S.findIndex(s=>s.id===l.hash.slice(1))}});
+// keep the chosen section in place while late images above it load
+let hz=0;const hold=s=>{const me=++hz,end=performance.now()+4000,f=()=>{if(me!==hz||performance.now()>end||getComputedStyle(bg).display==='none')return;if(Math.abs(s.getBoundingClientRect().top)>2)s.scrollIntoView({behavior:'instant'});requestAnimationFrame(f)};requestAnimationFrame(f)};for(const e of ['touchstart','wheel','keydown','mousedown'])addEventListener(e,()=>hz++,{passive:true,capture:true});
 const set=o=>{R.classList.toggle('mo',o);main.inert=o;bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Close menu':'Open menu');if(o){let c=0;S.forEach((s,i)=>{if(s.getBoundingClientRect().top<=innerHeight/2)c=i});let k=0;A.forEach((x,n)=>{if(x.i<=c)k=n});A.forEach((x,n)=>n===k?x.a.setAttribute('aria-current','true'):x.a.removeAttribute('aria-current'))}};
-bg.onclick=()=>set(!R.classList.contains('mo'));A.forEach(({a,i})=>a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();set(false);GO(i,true)}));addEventListener('keydown',e=>{if(e.key==='Escape'&&R.classList.contains('mo')){set(false);bg.focus()}});addEventListener('resize',()=>{if(getComputedStyle(bg).display==='none'&&R.classList.contains('mo'))set(false)});set(false);d.body.append(bg,mn)}
+bg.onclick=()=>set(!R.classList.contains('mo'));A.forEach(({a,i})=>a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();set(false);GO(i,true);hold(S[i])}));addEventListener('keydown',e=>{if(e.key==='Escape'&&R.classList.contains('mo')){set(false);bg.focus()}});addEventListener('resize',()=>{if(getComputedStyle(bg).display==='none'&&R.classList.contains('mo'))set(false)});set(false);d.body.append(bg,mn)}
 </script></body></html>
